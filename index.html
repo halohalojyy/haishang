@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暴风雨夜的海上灯塔</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    canvas { display: block; }
+
+    #info {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.6;
+      pointer-events: none;
+      max-width: 280px;
+    }
+
+    #start-screen {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      z-index: 10;
+    }
+    #start-screen h1 { font-size: 28px; margin: 0 0 12px; letter-spacing: 2px; }
+    #start-screen p { font-size: 14px; opacity: 0.7; margin: 4px 0; }
+
+    #loading {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    #loading.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="start-screen">
+    <h1>暴风雨夜的海上灯塔</h1>
+    <p>点击任意位置开始</p>
+    <p>WASD 移动 · 鼠标视角 · ESC 释放鼠标</p>
+  </div>
+
+  
+
+  <div id="loading">加载中...</div>
+
+  <!-- Three.js import map：让 'three' 和 'three/addons/' 指向 CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
